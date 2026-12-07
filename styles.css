@@ -1,0 +1,331 @@
+/* cornugs.com: misma base que activateprotocol.com (tinta #131121, Space Grotesk + Inter),
+   con el naranja y el verde de la calabaza en lugar del morado de The Protocol. */
+:root {
+  --ink: #131121;
+  --ink-deep: #0c0a17;
+  --line: #2a2742;
+  --text: #f4f1fa;
+  --muted: #a8a3c2;
+  --pumpkin: #fa921f;
+  --leaf: #21b34a;
+  --cream: #f9f1e2;
+  --measure: 34rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(250, 146, 31, 0.16), transparent 60%),
+    radial-gradient(40rem 30rem at -10% 40%, rgba(33, 179, 74, 0.08), transparent 60%),
+    var(--ink);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 Inter, system-ui, sans-serif;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--pumpkin);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.page {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) 3rem;
+}
+
+/* Hero: texto a la izquierda, calabaza a la derecha; en teléfono la calabaza va arriba. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  min-height: min(44rem, 86vh);
+}
+
+.wordmark {
+  margin: 0;
+  font: 700 clamp(3.5rem, 8.5vw, 8.5rem)/0.9 "Space Grotesk", sans-serif;
+  letter-spacing: -0.055em;
+  color: var(--cream);
+}
+
+.lead {
+  max-width: var(--measure);
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.125rem, 2vw, 1.3125rem);
+  color: var(--muted);
+}
+
+.streak {
+  max-width: 26rem;
+  margin-top: 2.5rem;
+}
+
+.streak-count {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+}
+
+.streak-label { color: var(--muted); }
+
+.streak-number {
+  font: 700 clamp(2.5rem, 6vw, 3.5rem)/1 "Space Grotesk", sans-serif;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--pumpkin);
+}
+
+.streak-total {
+  font-size: 0.5em;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
+.streak-bar {
+  height: 0.5rem;
+  margin-top: 0.85rem;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.streak-fill {
+  display: block;
+  height: 100%;
+  width: var(--progress, 93.4%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--leaf), var(--pumpkin));
+}
+
+.streak-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* La calabaza */
+.pumpkin {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 26rem);
+  padding: 0 0 2rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.pumpkin-body {
+  position: relative;
+  display: block;
+  transform-origin: 50% 100%;
+}
+
+.pumpkin-body img,
+.pumpkin-body .eyes {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.pumpkin-body .eyes {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.pumpkin-shadow {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 0.6rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
+  transform-origin: center;
+}
+
+.lid {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+}
+
+.blink .lid { animation: blink 180ms ease-in-out; }
+
+@keyframes blink {
+  0%, 100% { transform: scaleY(0); }
+  50% { transform: scaleY(1); }
+}
+
+/* Entrada: cae, se aplasta y rebota una vez. */
+.enter .pumpkin-body { animation: drop 1100ms cubic-bezier(0.3, 0, 0.4, 1) both; }
+.enter .pumpkin-shadow { animation: drop-shadow 1100ms cubic-bezier(0.3, 0, 0.4, 1) both; }
+
+@keyframes drop {
+  0% { transform: translateY(-120%) scale(0.95, 1.05); opacity: 0; }
+  12% { opacity: 1; }
+  45% { transform: translateY(0) scale(1, 1); }
+  55% { transform: translateY(0) scale(1.12, 0.86); }
+  70% { transform: translateY(-9%) scale(0.96, 1.05); }
+  85% { transform: translateY(0) scale(1.04, 0.96); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes drop-shadow {
+  0% { transform: scale(0.3); opacity: 0; }
+  45% { transform: scale(1); opacity: 1; }
+  55% { transform: scale(1.15); }
+  70% { transform: scale(0.8); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Salto al tocarla */
+.hop .pumpkin-body { animation: hop 650ms cubic-bezier(0.3, 0, 0.4, 1); }
+.hop .pumpkin-shadow { animation: hop-shadow 650ms cubic-bezier(0.3, 0, 0.4, 1); }
+
+@keyframes hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(0) scale(1.1, 0.88); }
+  45% { transform: translateY(-22%) scale(0.95, 1.06) rotate(-4deg); }
+  75% { transform: translateY(0) scale(1.08, 0.92); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes hop-shadow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(0.6); opacity: 0.5; }
+}
+
+/* Secciones */
+.block {
+  max-width: 44rem;
+  margin-top: clamp(3.5rem, 9vw, 6rem);
+}
+
+.block h2 {
+  margin: 0;
+  font: 700 clamp(1.75rem, 3.5vw, 2.25rem)/1.15 "Space Grotesk", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.networks {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.networks li { border-bottom: 1px solid var(--line); }
+
+.networks a {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.05rem 0.25rem;
+  text-decoration: none;
+  transition: color 160ms ease, padding 160ms ease;
+}
+
+.networks svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+
+.net-name {
+  font: 600 1.25rem/1.2 "Space Grotesk", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.net-handle { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.networks a:hover { color: var(--pumpkin); padding-left: 0.75rem; }
+.networks a:hover .net-handle { color: var(--pumpkin); }
+
+.app {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.app-icon {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 22%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.app-copy p {
+  max-width: var(--measure);
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.store {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--ink-deep);
+  font: 600 1rem "Space Grotesk", sans-serif;
+  text-decoration: none;
+  transition: border-color 160ms ease;
+}
+
+.store svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.store:hover { border-color: var(--pumpkin); }
+.store-web { color: var(--muted); }
+
+.foot {
+  margin-top: clamp(4rem, 10vw, 7rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.foot a { color: var(--text); text-underline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 0.5rem;
+  }
+  .pumpkin { order: -1; width: min(72%, 17rem); }
+  .wordmark { font-size: clamp(3.5rem, 19vw, 6rem); }
+  .app { grid-template-columns: 1fr; }
+  .app-icon { width: 4rem; height: 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter .pumpkin-body,
+  .enter .pumpkin-shadow,
+  .hop .pumpkin-body,
+  .hop .pumpkin-shadow,
+  .blink .lid { animation: none; }
+  .networks a { transition: none; }
+}
